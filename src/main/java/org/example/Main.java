@@ -12,14 +12,20 @@ public class Main {
 
         Configuration config = new Configuration();
         config.addAnnotatedClass(org.example.Student.class);
-        config.configure(); // want to use a diff file name -> config.configure("file name");
+        config.configure();
 
         SessionFactory factory = config.buildSessionFactory();
 
-
         Session session = factory.openSession();
 
-        Transaction transaction = session.beginTransaction();
+        // we don't transactions while fetching
+
+        Student s1 = session.find(Student.class, 102); // asks for 2 things -> class name and primary key
+
+        System.out.println(s1);
+
+        session.close();
+        factory.close();
 
     }
 }
